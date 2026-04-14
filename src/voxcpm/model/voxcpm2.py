@@ -794,6 +794,7 @@ class VoxCPM2Model(nn.Module):
             cfg_value: Classifier-free guidance value
             retry_badcase: Whether to retry on bad cases
             retry_badcase_max_times: Maximum retry attempts
+            
             retry_badcase_ratio_threshold: Threshold for audio-to-text ratio
             streaming: Whether to return a generator of audio chunks
             streaming_prefix_len: Number of prefix audio patches to use for streaming mode

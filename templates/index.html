@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoxCPM Premium Voice Cloning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" href="/static/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <h1 class="glitch-text">VoxCPM Voice Clone</h1>
+            <p class="subtitle">Experience state-of-the-art zero-shot voice cloning with Whisper-powered transcription.</p>
+        </header>
+
+        <div class="glass-card main-grid">
+            <!-- Step 1: Reference Audio -->
+            <section class="step-section">
+                <div class="step-header">
+                    <span class="step-number">01</span>
+                    <h2>Reference Voice</h2>
+                </div>
+                <p class="step-description">Upload or record a short audio clip (5-10s) to clone its characteristics.</p>
+                <div class="upload-container" id="dropZone">
+                    <div class="upload-icon">🎤</div>
+                    <p>Drag & drop or click to upload</p>
+                    <input type="file" id="audioInput" accept="audio/*" hidden>
+                    <div class="action-buttons">
+                        <button id="recordBtn" class="secondary-btn">Record Life</button>
+                    </div>
+                </div>
+                <div id="audioPreviewContainer" class="hidden">
+                    <audio id="audioPreview" controls></audio>
+                </div>
+            </section>
+
+            <!-- Step 2: Synthesis Content -->
+            <section class="step-section">
+                <div class="step-header">
+                    <span class="step-number">02</span>
+                    <h2>Synthesis Content</h2>
+                </div>
+                <p class="step-description">Enter the target text or upload an audio sample to transcribe.</p>
+                
+                <div class="input-group">
+                    <div class="upload-container small-upload" id="targetDropZone">
+                        <div class="upload-icon">🎵</div>
+                        <p>Optional: Upload audio to transcribe to text</p>
+                        <input type="file" id="targetAudioInput" accept="audio/*" hidden>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="targetText">Target Text</label>
+                    <textarea id="targetText" placeholder="What should the cloned voice say? (e.g. Hello, I am your voice clone.)"></textarea>
+                </div>
+
+                <div class="actions-wrapper">
+                    <button id="generateBtn" class="primary-btn pulse-effect" disabled>Generate Cloned Audio</button>
+                    <div class="toggle-group">
+                        <label class="switch">
+                            <input type="checkbox" id="autoPlay" checked>
+                            <span class="slider round"></span>
+                        </label>
+                        <span class="toggle-label">Auto Play (Hold 'S' to talk)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Result Section -->
+            <section id="resultSection" class="result-section hidden">
+                <div class="step-header">
+                    <span class="step-number">03</span>
+                    <h2>Cloning Result</h2>
+                </div>
+                <div class="result-container">
+                    <audio id="resultAudio" controls></audio>
+                    <div class="result-actions">
+                        <a id="downloadBtn" href="#" download="cloned_voice.wav" class="secondary-btn">Download Audio</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="footer">
+            <p>Powered by VoxCPM2 & OpenAI Whisper</p>
+        </footer>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loader"></div>
+        <p id="loadingText">Processing...</p>
+    </div>
+
+    <!-- Hidden field for transcript if needed for JS simplicity, or I'll just use a variable -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
